@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · Colab Runner · Davydov Capital</title>
+<meta name="description" content="How the Colab Runner iPhone app handles your data.">
+<meta name="theme-color" content="#112552">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/app-icon-256.png" alt=""><span>Davydov Capital</span></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/#colab-runner">Colab Runner</a>
+      <a href="/support/">Support</a>
+      <a href="/privacy/" aria-current="page">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap narrow doc">
+
+<h1>Colab Runner Privacy Policy</h1>
+<p class="meta">Effective December 15, 2026</p>
+
+<p>Colab Runner is an iPhone and iPad app published by Davydov Capital (“we”, “us”). It lets you run code on Google Colab from your device. This policy explains what the app handles, where that information goes, and how to remove it.</p>
+
+<div class="summary">
+<p><strong>The short version</strong></p>
+<ul>
+  <li>We don’t run any servers for the app, and nothing you do in it is sent to us. There are no accounts with us, no ads, and no analytics or tracking code in the app.</li>
+  <li>Your notebooks, files and keys stay on your device or go only to the services you connect: your Google account and Colab runtime, Google’s Gemini API, Hugging Face and GitHub.</li>
+  <li>Apple handles subscription payments. We never see your payment details.</li>
+</ul>
+</div>
+
+<h2>1. Google sign-in and your Google data</h2>
+<p>To use Colab, you sign in with your own Google account. Google shows you the permissions before you agree. The app asks for these:</p>
+<table>
+  <tr><th>Permission</th><th>What the app uses it for</th></tr>
+  <tr><td>Your basic profile and email address<br><code>openid</code>, <code>userinfo.profile</code>, <code>userinfo.email</code></td><td>To show which Google account is signed in.</td></tr>
+  <tr><td>Google Colaboratory<br><code>colaboratory</code></td><td>To request, connect to, keep alive and release Colab runtimes, run your code on them, stream the output back, and read and write files on the runtime.</td></tr>
+  <tr><td>Google Drive files used with the app<br><code>drive.file</code></td><td>To open notebooks you choose from Google Drive and save notebooks back to your Drive. This permission only covers files you open or create with the app. The app can’t see the rest of your Drive. (Mounting Drive on a runtime is separate. See section 2.)</td></tr>
+  <tr><td>Google Cloud<br><code>cloud-platform</code></td><td>Only used for Google Cloud features you set up: the Google Cloud project you enter in Settings, which Google uses to account for Drive and Gemini API usage, and Gemini requests made with your Google sign-in when you haven’t saved an API key. The app doesn’t create, change or delete anything in your Google Cloud projects.</td></tr>
+</table>
+<p>Your Google sign-in tokens are stored in the iOS Keychain on your device and are sent only to Google. Requests go straight from your device to Google. They don’t pass through any server of ours.</p>
+<p>Colab Runner’s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+<h2>2. Your Colab runtime</h2>
+<p>Code you run, files you upload, and the output they produce are processed on Google’s Colab virtual machines under your Google account. Google’s <a href="https://policies.google.com/privacy">Privacy Policy</a> and Colab’s terms apply to that processing. When you disconnect, the app asks Colab to release the runtime. Colab deletes the files on it, unless you saved them to Drive.</p>
+<p>If you tap <em>Mount Google Drive</em> in Sessions, Colab asks you through Google, separately, to let that runtime access your Google Drive. Once you agree, code running on the runtime can read and write your whole Drive until the runtime ends.</p>
+
+<h2>3. Keys you save in Settings</h2>
+<p>You can save a Hugging Face token, a Google Cloud API key, a Google Cloud project ID and a Google service-account key file. They are stored in the iOS Keychain on your device and are used only as follows:</p>
+<ul>
+  <li>When a Colab runtime starts, the app places them in that runtime’s environment, so code you run there can use them. A service-account key is written to a credentials file on the runtime.</li>
+  <li>Your Google Cloud API key is also used from your device to call Google’s Gemini API (see section 4).</li>
+</ul>
+<p>We never receive these keys. To remove them from your device, tap <em>Clear all credentials</em> in Settings.</p>
+
+<h2>4. AI help (Google Gemini)</h2>
+<p>When you use the AI features, such as fixing an error or generating code, the app sends your request to Google’s Gemini API. That request includes the cell’s code and either its error output or what you asked for. It uses your own API key or your Google sign-in. Google processes it under its <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>. Nothing is sent to Gemini unless you use one of these features.</p>
+
+<h2>5. Hugging Face models</h2>
+<p>When you open a Hugging Face model, the app writes a notebook that your Colab runtime runs. Your runtime downloads the model from Hugging Face, using your token if you saved one. Hugging Face’s privacy policy applies to those downloads.</p>
+<p>Some chat notebooks start a temporary public web link through Gradio’s sharing service, so you can chat with the model in a browser. Anyone who has that link can use it until you stop the notebook or the runtime ends. The notebook prints a reminder when it starts one.</p>
+
+<h2>6. Notebooks opened from links</h2>
+<p>If you open a Colab link to a notebook on GitHub, the app downloads that notebook from GitHub. GitHub may log the request as it does for any download. Links to Drive notebooks are opened through Google Drive as described in section 1.</p>
+
+<h2>7. Photos</h2>
+<p>The app only accesses photos and videos you pick, and uploads them to your Colab runtime. If you save a generated image, iOS asks your permission before the app adds it to your photo library. You can change both permissions anytime in iOS Settings.</p>
+
+<h2>8. Safari extension</h2>
+<p>The optional “Open in Colab Runner” Safari extension runs only when you tap it. It reads the address of the current tab to check that it’s a supported Colab notebook link, then hands that link to the app. It doesn’t read page content or your browsing history, and sends nothing to us.</p>
+
+<h2>9. Data on your device</h2>
+<p>Notebooks, run history and settings are stored in the app’s private storage on your device. If you back up your device, iOS may include this data in the backup, following your backup settings. The app doesn’t store your data in iCloud.</p>
+
+<h2>10. Subscriptions and payments</h2>
+<p>Colab Runner Pro is sold through Apple’s App Store. Apple processes the payment and handles your Apple Account details, under <a href="https://www.apple.com/legal/privacy/">Apple’s Privacy Policy</a>. The app checks your subscription status with Apple on your device. Apple gives us sales and subscription reports that don’t identify you.</p>
+
+<h2>11. Diagnostics from Apple</h2>
+<p>If you choose in iOS Settings to share analytics with app developers, Apple may send us crash reports and usage statistics. Apple doesn’t include your name or contact details. You can turn this off anytime in iOS Settings under Privacy &amp; Security → Analytics &amp; Improvements.</p>
+
+<h2>12. What we don’t do</h2>
+<ul>
+  <li>We don’t sell or rent your data, or share it with advertisers or data brokers.</li>
+  <li>We don’t track you across other apps or websites.</li>
+  <li>We don’t read your notebooks, files, prompts or keys.</li>
+</ul>
+
+<h2>13. Removing your data</h2>
+<ul>
+  <li><strong>Sign Out</strong> in Settings removes your Google sign-in from the device and releases your runtime. Your local notebook is kept.</li>
+  <li><strong>Clear Everything</strong> in Settings also removes the local notebook, run history and saved keys.</li>
+  <li><strong>Clear all credentials</strong> in Settings removes only the saved keys.</li>
+  <li>Deleting the app removes the notebooks and settings stored in the app. iOS can keep Keychain items, such as your sign-in tokens and saved keys, after an app is deleted. Tap <strong>Clear Everything</strong> before you delete the app.</li>
+  <li>You can revoke the app’s access to your Google account anytime at <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</li>
+  <li>Notebooks saved to Google Drive stay in your Drive until you delete them there. Data held by Google, Hugging Face or GitHub is governed by their own policies.</li>
+</ul>
+
+<h2>14. Children</h2>
+<p>Colab Runner isn’t directed at children under 13 and requires a Google account. We don’t knowingly collect information from children.</p>
+
+<h2>15. Security</h2>
+<p>Sign-in tokens and keys are kept in the iOS Keychain. The app talks to Google, Hugging Face and GitHub only over encrypted HTTPS connections.</p>
+
+<h2>16. Changes to this policy</h2>
+<p>If we change how the app handles data, we’ll update this page and its effective date before the change takes effect. If we change how we use Google data, we’ll ask for your consent before we use it in the new way.</p>
+
+<h2>17. Contact</h2>
+<p>Questions about this policy: <a href="mailto:contact@davydovcapital.co">contact@davydovcapital.co</a></p>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="links"><a href="/">Home</a><a href="/support/">Support</a><a href="/terms/">Terms of Use</a><a href="mailto:contact@davydovcapital.co">contact@davydovcapital.co</a></div>
+    <p>© 2026 Davydov Capital.</p>
+    <p>Colab Runner is an independent app and is not affiliated with or endorsed by Google, Hugging Face or GitHub.</p>
+  </div>
+</footer>
+</body>
+</html>
