@@ -3,22 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Davydov Capital · Makers of Colab Runner</title>
-<meta name="description" content="Colab Runner is a native iPhone and iPad app for Google Colab. Run notebooks on Google's GPUs from your phone.">
-<meta property="og:title" content="Colab Runner by Davydov Capital">
-<meta property="og:description" content="Google Colab GPUs, from your iPhone.">
+<title>Colab Runner · Google Colab GPUs on your iPhone · Davydov Capital</title>
+<meta name="description" content="Colab Runner is a native iPhone and iPad app for Google Colab. Run notebooks on T4, L4, A100 and H100 GPUs from your phone, with live streaming output.">
+<link rel="canonical" href="https://davydovcapital.co/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://davydovcapital.co/">
+<meta property="og:title" content="Colab Runner: Google Colab GPUs, from your iPhone">
+<meta property="og:description" content="A native iPhone and iPad app for Google Colab. Pick a GPU, run notebooks, stream the output live.">
 <meta property="og:image" content="https://davydovcapital.co/assets/app-icon-512.png">
+<meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#112552">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Colab Runner","operatingSystem":"iOS, iPadOS","applicationCategory":"DeveloperApplication","description":"A native iPhone and iPad app for running Google Colab notebooks on Google's GPUs.","publisher":{"@type":"Organization","name":"Davydov Capital","url":"https://davydovcapital.co/"}}
+</script>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/"><img src="/assets/app-icon-256.png" alt=""><span>Davydov Capital</span></a>
     <nav class="site-nav" aria-label="Site">
-      <a href="#colab-runner">Colab Runner</a>
+      <a href="#features">Features</a>
       <a href="/support/">Support</a>
       <a href="/privacy/">Privacy</a>
       <a href="/terms/">Terms</a>
@@ -30,32 +37,92 @@
 <div class="hero">
   <div class="wrap">
     <div>
-      <p class="eyebrow">Colab Runner by Davydov Capital</p>
+      <p class="eyebrow">Colab Runner · by Davydov Capital</p>
       <h1>Google Colab GPUs, <span class="grad">from your iPhone.</span></h1>
-      <p class="lede">Colab Runner is a native iPhone and iPad app for Google Colab. Sign in with your Google account, pick a runtime, and run notebooks on Google’s GPUs, with the output streaming back as it happens.</p>
+      <p class="lede">A native iPhone and iPad app for Google Colab. Pick a GPU, run real notebooks, and watch the output stream back live. The heavy lifting happens on Google’s machines, and your phone does the steering.</p>
       <span class="pill">In TestFlight beta · Coming soon to the App Store</span>
       <div class="actions">
-        <a class="btn btn-primary" href="#colab-runner">See what it does</a>
-        <a class="btn btn-ghost" href="mailto:contact@davydovcapital.co">Contact us</a>
+        <a class="btn btn-primary" href="#features">Explore the app</a>
+        <a class="btn btn-ghost" href="mailto:contact@davydovcapital.co?subject=Colab%20Runner%20beta">Join the beta</a>
+      </div>
+      <div class="trust"><span>Your own Google account</span><span>No servers of ours</span><span>No ads or tracking</span></div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="phone">
+        <div class="screen">
+          <div class="appbar"><b>Notebook</b><span class="gpu"><i></i>A100 GPU</span></div>
+          <div class="cells">
+            <div class="cell">
+              <div class="cell-top"><span class="run">▶</span><span>[3] · running</span></div>
+<pre><span class="k">from</span> transformers <span class="k">import</span> <span class="f">pipeline</span>
+chat = <span class="f">pipeline</span>(<span class="s">"text-generation"</span>,
+  model=<span class="s">"Qwen/Qwen2.5-7B-Instruct"</span>,
+  device_map=<span class="s">"auto"</span>)</pre>
+              <div class="out">
+                <div class="d1">Loading checkpoint shards: 4/4</div>
+                <div class="d2">Device set to use <span class="ok">cuda:0</span></div>
+                <div class="d3"><span class="ok">›</span> Model ready<span class="caret"></span></div>
+              </div>
+            </div>
+            <div class="cell">
+              <div class="cell-top"><span class="run">▶</span><span>[4]</span></div>
+<pre><span class="c"># Output streams as it arrives</span>
+!nvidia-smi --query-gpu=name --format=csv</pre>
+              <div class="out"><div class="d4">NVIDIA A100-SXM4-40GB</div></div>
+            </div>
+          </div>
+          <div class="tabbar"><span class="on">Notebook</span><span>Files</span><span>Sessions</span><span>Settings</span></div>
+        </div>
       </div>
     </div>
-    <div class="hero-art"><img src="/assets/app-icon-512.png" alt="Colab Runner app icon" width="260" height="260"></div>
   </div>
 </div>
 
-<section id="colab-runner">
+<section>
+  <div class="wrap strip" aria-label="Runtimes">
+    <span class="label">Run on whatever your Colab account can get:</span>
+    <span class="chip">CPU</span><span class="chip">T4</span><span class="chip">L4</span><span class="chip hot">A100</span><span class="chip hot">H100</span><span class="chip">TPU</span>
+  </div>
+</section>
+
+<section id="features">
   <div class="wrap">
     <h2 class="section-title">A real Colab client, built for the phone</h2>
-    <p class="section-lede">Not a web page squeezed into Safari. Colab Runner talks to Colab directly, so your notebooks run on Google’s machines and your phone does the steering.</p>
+    <p class="section-lede">Not a web page squeezed into Safari. Colab Runner talks to Colab directly, so notebooks run on Google’s machines and stay connected while you work.</p>
     <div class="grid">
-      <div class="card"><h3>Run real notebooks</h3><p>Code and Markdown cells, output that streams as it arrives, and an interrupt button that works. Variables survive from one cell to the next.</p></div>
-      <div class="card"><h3>Pick your runtime</h3><p>CPU, T4, L4, A100 and H100 GPUs, or a TPU, whatever your Colab account can get. The app shows the accelerator Colab actually assigned.</p></div>
-      <div class="card"><h3>Google Drive notebooks</h3><p>Open .ipynb notebooks from your Drive, edit them on the go, and save them back without losing code or Markdown.</p></div>
-      <div class="card"><h3>Open from Safari</h3><p>The built-in Safari extension sends Colab notebook links straight into the app.</p></div>
-      <div class="card"><h3>Hugging Face models <span class="tag">Pro</span></h3><p>Paste a model page link and get a prepared GPU notebook that downloads, runs and chats with the model.</p></div>
-      <div class="card"><h3>Gemini Assist <span class="tag">Pro</span></h3><p>Fix errors, explain failures and generate runnable code in place, using your own Gemini API key.</p></div>
-      <div class="card"><h3>GPU Launchpad <span class="tag">Pro</span></h3><p>Guided, one-tap workflows for demanding GPU projects, plus ready-made recipes instead of rebuilding setup cells.</p></div>
-      <div class="card"><h3>Remote Files <span class="tag">Pro</span></h3><p>Move models, media, checkpoints and finished results to and from your runtime without Safari.</p></div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M7 5l11 7-11 7z"/></svg></div>
+        <h3>Run real notebooks</h3><p>Code and Markdown cells, output that streams as it arrives, and an interrupt button that works. Variables carry over from one cell to the next.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
+        <h3>Know what you got</h3><p>Pick CPU, GPU or TPU. The app shows the accelerator Colab actually assigned, and tells you clearly when it falls back or you hit a quota.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+        <h3>Google Drive notebooks</h3><p>Open .ipynb notebooks from your Drive, edit them on the go, and save them back with your code and Markdown intact.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
+        <h3>Open from Safari</h3><p>The built-in Safari extension sends Colab notebook links straight into the app. Tap, and you’re running.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9z"/><path d="M12 11l8-4.5M12 11v9M12 11L4 6.5"/></svg></div>
+        <h3>Hugging Face models <span class="tag">Pro</span></h3><p>Paste a model page link and get a prepared GPU notebook that downloads the model, runs it and lets you chat with it.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
+        <h3>Gemini Assist <span class="tag">Pro</span></h3><p>Fix errors, explain failures and generate runnable code right in the notebook, using your own Gemini API key.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M5 19c1-4 3-7 7-11 2-2 5-3 7-3 0 2-1 5-3 7-4 4-7 6-11 7z"/><path d="M9 15l-2 2M12 8l4 4"/></svg></div>
+        <h3>GPU Launchpad <span class="tag">Pro</span></h3><p>Guided, one-tap workflows for demanding GPU projects, plus polished recipes instead of rebuilding setup cells every time.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M7 7h10M7 7l3-3M7 7l3 3M17 17H7M17 17l-3-3M17 17l-3 3"/></svg></div>
+        <h3>Remote Files <span class="tag">Pro</span></h3><p>Move models, media, checkpoints and finished results to and from your runtime without leaving the app.</p>
+      </div>
     </div>
     <ul class="recipes" aria-label="Example recipes">
       <li>Prove the GPU</li><li>Run a private LLM</li><li>Transcribe anything</li><li>Upscale a video 4×</li><li>Turn data into a story</li>
@@ -65,22 +132,62 @@
 
 <section>
   <div class="wrap">
-    <h2 class="section-title">How it works</h2>
-    <p class="section-lede">Three steps from your pocket to a GPU.</p>
+    <h2 class="section-title">From your pocket to a GPU in three steps</h2>
+    <p class="section-lede">No laptop, no remote desktop, no setup scripts.</p>
     <ol class="steps">
       <li><strong>Sign in with Google</strong><span>Use the Google account you already use with Colab. Google shows exactly what the app can access.</span></li>
       <li><strong>Pick a runtime</strong><span>Choose CPU, GPU or TPU. Colab assigns the machine, and the app tells you what you actually got.</span></li>
       <li><strong>Run</strong><span>Write or open a notebook and run it. Output streams in live, and disconnecting releases the machine.</span></li>
     </ol>
-    <p class="note">Your code runs on Google Colab under your own Google account. GPU availability, quotas and usage limits come from your Colab plan. Colab Runner Pro unlocks app features. It doesn’t include Colab compute units or GPU time.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <h2 class="section-title">Colab Runner Pro</h2>
+      <p class="section-lede">Everything you need to do serious GPU work from your phone.</p>
+      <ul class="checks">
+        <li>GPU Launchpad and ready-made Pro Recipes</li>
+        <li>Hugging Face model notebooks, from link to chat</li>
+        <li>Gemini Assist for fixing and writing code</li>
+        <li>Remote Files and Power Tools</li>
+      </ul>
+    </div>
+    <div class="panel-dark">
+      <h3>Honest about compute</h3>
+      <p>Your code runs on Google Colab under your own Google account. GPU availability, quotas and usage limits come from your Colab plan.</p>
+      <p class="fine">Colab Runner Pro is an App Store subscription that unlocks app features. It doesn’t include Colab compute units, GPU time or any credits from Google.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <h2 class="section-title">Private by design</h2>
+      <p class="section-lede">We don’t run servers for the app. There are no ads, analytics or tracking. Your notebooks, files and keys stay on your device or go only to the services you connect: Google, Hugging Face and GitHub.</p>
+      <a class="btn btn-primary" href="/privacy/">Read the privacy policy</a>
+    </div>
+    <ul class="checks">
+      <li>Google sign-in tokens and your keys stay in the iOS Keychain</li>
+      <li>Requests go straight from your device to Google</li>
+      <li>Drive access covers only notebooks you open or create</li>
+      <li>Payments are handled by Apple. We never see them</li>
+    </ul>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2 class="section-title">Private by design</h2>
-    <p class="section-lede">We don’t run servers for the app, and there are no ads or tracking. Your notebooks, files and keys stay on your device or go only to the services you connect: Google, Hugging Face and GitHub.</p>
-    <a class="btn btn-primary" href="/privacy/">Read the privacy policy</a>
+    <div class="cta-band">
+      <h2>Your next notebook doesn’t need a laptop.</h2>
+      <p>Colab Runner is in TestFlight beta now. Want early access, or have a question?</p>
+      <div class="actions" style="justify-content:center">
+        <a class="btn btn-primary" href="mailto:contact@davydovcapital.co?subject=Colab%20Runner%20beta">Request beta access</a>
+        <a class="btn btn-ghost" href="/support/">Get support</a>
+      </div>
+    </div>
   </div>
 </section>
 </main>
